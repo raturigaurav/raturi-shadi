@@ -149,15 +149,6 @@ section:has(>.mus){padding-bottom:7.5rem}
 #tip{min-height:4.2rem;margin-top:.6rem}#tip b{display:block;color:var(--rani)}#tip.done b{font-size:1.1rem}#tip span{display:block;animation:rise2 .6s ease}
 @keyframes rise2{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.sw,.gr,.f1,.f2,.f3,.gl,.em,.pt{animation:none}}
-/* animated musicians + doli */
-.rt{animation:m-rt var(--d,.5s) ease-in-out infinite}@keyframes m-rt{50%{transform:rotate(var(--r))}}
-.bn{animation:m-bn var(--d,.5s) ease-in-out infinite}@keyframes m-bn{50%{transform:translateY(-3px)}}
-.pl{animation:m-pl var(--d,.5s) ease-in-out infinite}@keyframes m-pl{50%{transform:scale(var(--s,.85))}}
-.nt{font:16px serif;fill:#b81d5b;opacity:0;animation:m-nt 2.4s ease-out infinite}@keyframes m-nt{10%{opacity:1}to{transform:translate(8px,-34px);opacity:0}}
-.rg{fill:none;stroke:#e8c15a;stroke-width:2;transform-origin:113px 18px;animation:m-rg 1.6s ease-out infinite}@keyframes m-rg{from{transform:scale(.5);opacity:.9}to{transform:scale(2.6);opacity:0}}
-.fg{fill:#dfa77d;animation:m-fg .3s steps(1) infinite alternate}@keyframes m-fg{to{opacity:0}}
-.band{flex-wrap:wrap}.band figure{flex:1 1 30%;min-width:140px}.band figcaption{font-weight:600;color:var(--rani)}
-.band svg,.dance svg{display:block;width:100%;height:auto;overflow:visible}
 </style>
 </head>
 <body>
@@ -179,7 +170,7 @@ section:has(>.mus){padding-bottom:7.5rem}
   <p data-t="venue"></p>
   <div class="photo"><img id="couple" alt="Rahul and Priyanka"></div>
 </header>
-<section><h2 data-t="pahadTitle"></h2><p data-t="pahad"></p><div class="band" id="band"></div></section>
+<section><h2 data-t="pahadTitle"></h2><p data-t="pahad"></p></section>
 <section><h2 data-t="countTitle"></h2><div id="count"></div></section>
 <section><h2 data-t="storyTitle"></h2><p data-t="story"></p></section>
 <section><h2 data-t="eventsTitle"></h2><div id="events"></div></section>
@@ -198,7 +189,7 @@ const WEDDING_DATE = "2027-01-25T19:00:00+05:30";
 const WHATSAPP = "910000000000";           // country code + number
 const MAP_QUERY = "Your Venue, Your City";
 const TEXT = {
- en:{names:"Rahul ♥ Priyanka",phereTitle:"Saat Phere",blessing:"With the blessings of Shri Ganesh, Shiv-Parvati and Vishnu-Lakshmi",phera:"Phera",temple:"Triyuginarayan Temple, Garhwal Himalaya",pahadTitle:"A Garhwali wedding",pahad:"From the hills of Tehri Garhwal, with mangal geet, dhol-damau and mashak baja.",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",ransingha:"Ransingha",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",invite:"Together with our families, we warmly invite you to our wedding",open:"Tap to open",ganesh:"॥ Shri Ganeshaya Namah ॥",
+ en:{names:"Rahul ♥ Priyanka",phereTitle:"Saat Phere",blessing:"With the blessings of Shri Ganesh, Shiv-Parvati and Vishnu-Lakshmi",phera:"Phera",temple:"Triyuginarayan Temple, Garhwal Himalaya",pahadTitle:"A Garhwali wedding",pahad:"From the hills of Tehri Garhwal, with mangal geet, dhol-damau and mashak baja.",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",invite:"Together with our families, we warmly invite you to our wedding",open:"Tap to open",ganesh:"॥ Shri Ganeshaya Namah ॥",
   dateText:"Monday, 25 January 2027",venue:"Venue name, City",countTitle:"Counting down",
   storyTitle:"Our story",story:"Write a few lines about how you met.",eventsTitle:"Celebrations",
   galleryTitle:"Moments",venueTitle:"How to reach",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",
@@ -207,8 +198,8 @@ const TEXT = {
   events:[["Sat · 23","Saturday, 23 January 2027","Kirtan.jpg",[["17:00","Kirtan at our home","Join us for kirtan and blessings."],["20:00","Dinner","Dinner with family and friends."]]],
     ["Sun · 24","Sunday, 24 January 2027","mehandi.jpg",[["15:00","Mehandi","Mehandi, music and laughter."]]],
     ["Mon · 25","Monday, 25 January 2027","Kirtan.jpg",[["19:00","Shadi","The wedding ceremony."]]],
-    ["Tue · 26","Tuesday, 26 January 2027","Griha.jpg",[["06:00","Bidai","The bride sets off in the doli with everyone's blessings.",1],["11:00","Griha Pravesh","Welcoming the bride home."]]]]},
- hi:{names:"राहुल ♥ प्रियंका",phereTitle:"सात फेरे",blessing:"श्री गणेश, शिव-पार्वती और विष्णु-लक्ष्मी के आशीर्वाद से",phera:"फेरा",temple:"त्रियुगीनारायण मंदिर, गढ़वाल हिमालय",pahadTitle:"गढ़वाली ब्यो",pahad:"टिहरी गढ़वाल की परंपरा, मांगल गीत, ढोल-दमाऊ और मशकबाजा के संग।",dhol:"ढोल",damau:"दमाऊ",mashak:"मशकबाजा",ransingha:"रणसिंघा",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",invite:"हमारे परिवारों की ओर से आपको विवाह में सादर आमंत्रण",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",
+    ["Tue · 26","Tuesday, 26 January 2027","Griha.jpg",[["06:00","Bidai","The bride sets off in the doli with everyone's blessings."],["11:00","Griha Pravesh","Welcoming the bride home."]]]]},
+ hi:{names:"राहुल ♥ प्रियंका",phereTitle:"सात फेरे",blessing:"श्री गणेश, शिव-पार्वती और विष्णु-लक्ष्मी के आशीर्वाद से",phera:"फेरा",temple:"त्रियुगीनारायण मंदिर, गढ़वाल हिमालय",pahadTitle:"गढ़वाली ब्यो",pahad:"टिहरी गढ़वाल की परंपरा, मांगल गीत, ढोल-दमाऊ और मशकबाजा के संग।",dhol:"ढोल",damau:"दमाऊ",mashak:"मशकबाजा",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",invite:"हमारे परिवारों की ओर से आपको विवाह में सादर आमंत्रण",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",
   dateText:"सोमवार, 25 जनवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
   storyTitle:"हमारी कहानी",story:"आप कैसे मिले, इस बारे में कुछ पंक्तियाँ लिखें।",eventsTitle:"मांगलिक कार्यक्रम",
   galleryTitle:"यादगार पल",venueTitle:"विवाह स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",
@@ -217,7 +208,7 @@ const TEXT = {
   events:[["शनि · 23","शनिवार, 23 जनवरी 2027","Kirtan.jpg",[["17:00","हमारे घर कीर्तन","कीर्तन और आशीर्वाद के लिए पधारें।"],["20:00","भोजन","परिवार और मित्रों के साथ भोजन।"]]],
     ["रवि · 24","रविवार, 24 जनवरी 2027","mehandi.jpg",[["15:00","मेहंदी","मेहंदी, संगीत और खुशियाँ।"]]],
     ["सोम · 25","सोमवार, 25 जनवरी 2027","Kirtan.jpg",[["19:00","शादी","विवाह समारोह।"]]],
-    ["मंगल · 26","मंगलवार, 26 जनवरी 2027","Griha.jpg",[["06:00","विदाई","सबके आशीर्वाद के साथ दुल्हन डोली में विदा होती है।",1],["11:00","गृह प्रवेश","नववधू का घर में स्वागत।"]]]]}
+    ["मंगल · 26","मंगलवार, 26 जनवरी 2027","Griha.jpg",[["06:00","विदाई","सबके आशीर्वाद के साथ दुल्हन डोली में विदा होती है।"],["11:00","गृह प्रवेश","नववधू का घर में स्वागत।"]]]]}
 };
 /* ========================================== */
 const $=s=>document.querySelector(s);
@@ -240,7 +231,7 @@ function showDays(){
   if(openDay>=0){
     const [,date,img,items]=days[openDay];
     body=`<p>${date}</p><img class="dayimg" src="images/${img}" alt="" onerror="this.remove()"><ol>`+
-      items.map(([time,title,info,pic])=>`<li><time>${time}</time><h3>${title}</h3><p>${info}</p>${pic?`<div class="dance">${DOLI}<span>🎵</span><span>🌸</span><span>🎶</span></div>`:""}<a target="_blank" href="${calendar(23+openDay,time,title)}">+ ${lang==="en"?"Add to calendar":"कैलेंडर में जोड़ें"}</a></li>`).join("")+"</ol>";
+      items.map(([time,title,info,pic])=>`<li><time>${time}</time><h3>${title}</h3><p>${info}</p>${pic?`<div class="dance"><img src="images/${pic}" alt="${title}"><span>🎵</span><span>🌸</span><span>🎶</span></div>`:""}<a target="_blank" href="${calendar(23+openDay,time,title)}">+ ${lang==="en"?"Add to calendar":"कैलेंडर में जोड़ें"}</a></li>`).join("")+"</ol>";
   }
   $("#events").innerHTML=`<div class="tabs">${tabs}</div>${body}`;
   document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{
@@ -303,25 +294,6 @@ $("#vol").oninput=e=>{song.volume=e.target.value/100;song.muted=false;play()};
   img.onerror=()=>{i++;i<exts.length?img.src=`images/couple.${exts[i]}`:img.remove()};
   img.src=`images/couple.${exts[0]}`;
 })();
-// animated Garhwali musicians + doli (replace the old static ransingha / mashak / dholi / doli images)
-const SK="#dfa77d",
-R=(o,r,d,e="")=>`transform-origin:${o};--r:${r};--d:${d}s;${e}`,
-N=(x,y,d,c="♪")=>`<text class="nt" x="${x}" y="${y}" style="animation-delay:${d}s">${c}</text>`,
-arm=(p,h,k,o,r,d,dl,ex="")=>`<g class="rt" style="${R(o,r,d,"animation-delay:"+dl+"s")}"><path d="${p}" fill="none" stroke="${k}" stroke-width="8" stroke-linecap="round"/>${ex}<circle cx="${h[0]}" cy="${h[1]}" r="4" fill="${SK}"/></g>`,
-leg=(x,r,dl)=>`<rect class="rt" style="${R(x+"px 112px",r,.6,"animation-delay:"+dl+"s")}" x="${x-6}" y="112" width="12" height="38" rx="5" fill="#f4ecdd"/>`,
-man=(k,cap,w)=>leg(50,w?"16deg":"0deg",0)+leg(70,w?"-16deg":"0deg",-.3)+`<path d="M41 62Q60 55 79 62L83 120H37Z" fill="${k}"/><path d="M60 58V120" stroke="#0003"/><rect x="55" y="50" width="10" height="10" fill="${SK}"/><circle cx="60" cy="40" r="13" fill="${SK}"/><path d="M46 38Q47 19 60 19Q73 19 74 38Q60 32 46 38Z" fill="${cap}"/><circle cx="55" cy="41" r="1.3" fill="#2a1912"/><circle cx="65" cy="41" r="1.3" fill="#2a1912"/><path d="M54 48Q60 45 66 48Q60 47 54 48Z" fill="#2a1912"/>`,
-puff=d=>[51,69].map(x=>`<circle class="pl" cx="${x}" cy="46" r="4.5" fill="${SK}" style="${R(x+"px 46px","0deg",d)};--s:1.4"/>`).join(""),
-svg=(b,vb="0 0 130 150")=>`<svg viewBox="${vb}" aria-hidden="true">${b}</svg>`,
-stick=(a)=>`<path d="${a}" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/>`;
-// dholi: both arms beat the dhol, drum faces pulse
-const DHOLI=svg(`<g class="bn" style="--d:.5s">${man("#f39a22","#fff")}<path d="M30 88Q60 82 90 88V110Q60 116 30 110Z" fill="#8b4a1f"/><path d="M36 90L41 110M48 88L53 112M60 87L65 113M72 88L77 112M84 89L88 110" stroke="#e8c15a" stroke-width="1.4"/>${[29,91].map((x,i)=>`<ellipse class="pl" cx="${x}" cy="99" rx="4" ry="12" fill="#f1e3bd" style="${R(x+"px 99px","0deg",.5,"animation-delay:"+(i?-.25:0)+"s")};--s:.7,1"/>`).join("")}${arm("M78 64L93 86",[93,86],"#f39a22","78px 64px","-32deg",.5,0,stick("M93 86L100 102"))}${arm("M42 64L27 86",[27,86],"#f39a22","42px 64px","32deg",.5,-.25,stick("M27 86L20 102"))}</g>${N(104,70,0)}${N(14,66,1.2,"♫")}`);
-// ransingha: curved brass horn blown by the player, cheeks puff, sound rings from the bell
-const RAN=svg(`<g class="bn" style="--d:.8s">${man("#2f6f8f","#b81d5b")}${puff(.8)}<g class="rt" style="${R("64px 48px","-3deg",1.6)}"><path d="M62 46Q96 40 108 15L119 21Q110 54 63 52Z" fill="#e0aa3c" stroke="#9c6a16" stroke-width="1.2"/><path d="M84 41L86 50M98 32L104 42" stroke="#9c6a16" stroke-width="2"/><ellipse cx="113.5" cy="18" rx="3.5" ry="8" transform="rotate(-25 113.5 18)" fill="#fff0b0" stroke="#9c6a16"/>${arm("M79 64Q98 66 97 41",[97,41],"#2f6f8f","79px 64px","0deg",1)}${arm("M41 64Q52 80 78 50",[78,50],"#2f6f8f","41px 64px","0deg",1)}</g></g>${[0,.5,1].map(d=>`<circle class="rg" cx="113" cy="18" r="6" style="animation-delay:${d}s"/>`).join("")}${N(100,60,.3)}`);
-// mashak: bag squeezes, player blows, fingers flicker on the chanter
-const MASHAK=svg(`<g class="bn" style="--d:.6s">${man("#3f8f8f","#fff")}<ellipse class="pl" cx="50" cy="86" rx="19" ry="14" fill="#3f6b34" stroke="#2a4a22" style="${R("50px 86px","0deg",.6)};--s:1.07,.86"/><path d="M36 82Q50 72 64 82" stroke="#e8c15a" fill="none"/><path d="M38 76L24 36M44 72L36 30M58 76L62 52M58 94L80 134" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="36" r="3.5" fill="#e0aa3c"/><circle cx="36" cy="30" r="3.5" fill="#e0aa3c"/><path d="M76 131L86 139L73 139Z" fill="#e0aa3c"/>${[[64,104],[68,112],[72,120]].map((p,i)=>`<circle class="fg" cx="${p[0]}" cy="${p[1]}" r="2.6" style="animation-delay:-${i*.1}s"/>`).join("")}${puff(.6)}${arm("M41 64Q27 82 46 94",[46,94],"#3f8f8f","41px 64px","-6deg",.6,0)}${arm("M79 64Q92 84 70 106",[70,106],"#3f8f8f","79px 64px","4deg",.6,-.3)}</g>${N(100,70,0)}${N(110,100,1.1,"♫")}`);
-// doli: two bearers walk with the palanquin on their shoulder pole, doli sways, tassels swing
-const DOLI=svg(`<g class="bn" style="--d:.3s">${[48,252].map((x,i)=>`<g transform="translate(${x-48} 20) scale(.8)">${man(i?"#b9cde0":"#efdcb4","#fff",1)}</g>`).join("")}<rect x="16" y="61" width="268" height="6" rx="3" fill="#7a4a1f"/>${[38,58,242,262].map(x=>`<circle cx="${x}" cy="64" r="3.5" fill="${SK}"/>`).join("")}<g class="rt" style="${R("150px 64px","2.5deg",.6)}"><path d="M112 64V82M188 64V82" stroke="#5a3a1a" stroke-width="2"/><path d="M94 86Q98 64 150 60Q202 64 206 86Z" fill="#d9a63f"/><path d="M146 60h8l-1-7h-6z" fill="#e0aa3c"/><circle cx="150" cy="51" r="3.5" fill="#b3121f"/><rect x="100" y="84" width="100" height="48" rx="6" fill="#b3121f" stroke="#e8c15a" stroke-width="2"/><rect x="122" y="92" width="56" height="30" rx="14" fill="#3a0a10"/><circle cx="150" cy="106" r="9" fill="${SK}"/><path d="M138 108Q137 92 150 92Q163 92 162 108Q150 100 138 108Z" fill="#c0161f"/><circle cx="150" cy="100" r="1" fill="#c4162e"/><path d="M96 88Q150 100 204 88" stroke="#f39a22" stroke-width="4" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>${[108,132,168,192].map((x,i)=>`<g class="rt" style="${R(x+"px 132px",(i%2?"-":"")+"14deg",.6)}"><path d="M${x} 132v10" stroke="#e8c15a"/><circle cx="${x}" cy="144" r="3.5" fill="#e8c15a"/></g>`).join("")}</g></g>`,"0 0 300 150");
-$("#band").innerHTML=[["dhol",DHOLI],["ransingha",RAN],["mashak",MASHAK]].map(([k,s])=>`<figure>${s}<figcaption data-t="${k}"></figcaption></figure>`).join("");
 render();setInterval(tick,1000);
 // saat phere: painted mandap, pandit ji, families and the couple's seven rounds
 (()=>{
@@ -340,14 +312,14 @@ const SYM=`<g id="fMg"><circle r="8.5" fill="#c86a00" opacity=".35"/>${petals(12
 <g id="fJs">${petals(6,3.8,2.2,3.6,"#fffdf4")}<circle r="1.4" fill="#f4d35e"/></g>
 <g id="lf"><path d="M0 0C5 -4 12 -4 16 0C12 4 5 4 0 0Z" fill="#3c8c3a"/><path d="M0 0H15" stroke="#9fd36a" stroke-width=".7"/></g>`;
 const fl=(t,x,y,s=1,r=0)=>`<use href="#${t}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${s})"/>`;
-const G1=`url(#gold)`;
+const G1=`url(#gold)`;D.push('<clipPath id="cps"><rect x="-40" y="-140" width="80" height="98"/></clipPath>');
 // ---------- people ----------
 const mix=(h,f)=>{const n=parseInt(h.slice(1),16),t=f<0?0:255,p=Math.abs(f),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*p));return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("")};
 const vg=(c1,c2)=>{const id="g"+(++uid);D.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`);return `url(#${id})`};
 const hg=(c1,c2,c3)=>{const id="g"+(++uid);D.push(`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset=".4" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>`);return `url(#${id})`};
 const rg=(c1,c2)=>{const id="g"+(++uid);D.push(`<radialGradient id="${id}" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`);return `url(#${id})`};
 function person(o){
-  const sk=o.sk||"#e3ac84",skG=rg(mix(sk,.22),mix(sk,-.2)),skD=mix(sk,-.28),hr=o.hr||"#1f130c",ac=o.ac||"#d9a63f",k=o.k,fem=k==="f"||k==="bride",sit=o.pose==="sit",c1=o.c1,c2=o.c2;
+  const sk=o.sk||"#e3ac84",skG=rg(mix(sk,.22),mix(sk,-.2)),skD=mix(sk,-.28),hr=o.hr||"#1f130c",ac=o.ac||"#d9a63f",k=o.k,fem=k==="f"||k==="bride",sit=o.pose==="sit",chair=o.pose==="chair",c1=o.c1,c2=o.c2;
   const body=vg(mix(c1,.12),c2),side=hg(mix(c2,-.12),c1,mix(c2,-.25)),dk=mix(c2,-.35);
   let s=`<ellipse cy="1" rx="${sit?26:17}" ry="3.2" fill="#3a2418" opacity=".16"/>`;
   const fold=(a,b,w,op=.16)=>`<path d="${a}" stroke="${b}" stroke-width="${w}" fill="none" opacity="${op}" stroke-linecap="round"/>`;
@@ -367,7 +339,11 @@ function person(o){
     const bang=`<path d="M${c[0]-1.9} ${c[1]-.4}h3.8M${c[0]-1.9} ${c[1]-1.6}h3.8" stroke="${ac}" stroke-width=".8"/>`;
     return upper+(fem?skinFore||fore:fore)+hand+(fem?bang:`<path d="M${c[0]-2.3} ${c[1]-1.1}h4.6" stroke="${ac}" stroke-width="1.1"/>`)};
   // ---- lower body ----
-  if(sit) s+=`<path d="M-27 -3Q-18 -16 -9 -44H9Q18 -16 27 -3Q0 8 -27 -3Z" fill="${body}"/>${fold("M-8 -40Q-14 -20 -22 -6","#fff",1.2,.18)}${fold("M6 -40Q10 -22 20 -5",dk,1.2,.22)}<path d="M-27 -3Q0 8 27 -3" stroke="${ac}" stroke-width="1.6" fill="none"/>`;
+  if(chair){
+    s+=fem?`<path d="M-12 -18L-14 0Q0 3 14 0L12 -18Z" fill="${body}"/>${fold("M-5 -17L-7 0M5 -17L7 0",dk,1,.25)}<path d="M-14 0Q0 3 14 0" stroke="${ac}" stroke-width="1.6" fill="none"/><path d="M-10 -1Q-9 4 -5 4M10 -1Q9 4 5 4" stroke="#6b3f22" stroke-width="2" fill="none"/>`
+      :`<rect x="-11" y="-18" width="9" height="17" rx="3" fill="#f4ecdd"/><rect x="2" y="-18" width="9" height="17" rx="3" fill="#e9dfcb"/><path d="M-12 -2H-1V3H-12ZM1 -2H12V3H1Z" fill="#6b3f22"/>`;
+    s+=`<g transform="translate(0 28)" clip-path="url(#cps)">`+(fem?`<path d="M-9 -52C-11 -48 -14 -45 -15 -42Q0 -38 15 -42C14 -45 11 -48 9 -52Z" fill="${body}"/>`:`<path d="M-10 -52H10L15 -42Q0 -38 -15 -42Z" fill="#f4ecdd"/>`);
+  } else if(sit) s+=`<path d="M-27 -3Q-18 -16 -9 -44H9Q18 -16 27 -3Q0 8 -27 -3Z" fill="${body}"/>${fold("M-8 -40Q-14 -20 -22 -6","#fff",1.2,.18)}${fold("M6 -40Q10 -22 20 -5",dk,1.2,.22)}<path d="M-27 -3Q0 8 27 -3" stroke="${ac}" stroke-width="1.6" fill="none"/>`;
   else if(k==="pandit") s+=`<path d="M-14.5 0C-12 -18 -10.5 -36 -9.5 -52H9.5C10.5 -36 12 -18 14.5 0Q0 4 -14.5 0Z" fill="${vg("#fbf3df","#d9cba8")}"/>${fold("M-4 -50Q-6 -24 -5 -2","#8a7a55",.9,.35)}${fold("M4 -50Q6 -24 5 -2","#8a7a55",.9,.35)}<path d="M-9.5 -52H9.5L9 -47Q0 -44 -9 -47Z" fill="#f39a22"/><path d="M-14.5 0Q0 4 14.5 0" stroke="#e3a03a" stroke-width="1.6" fill="none"/>`;
   else if(fem){const w=k==="bride"?23:17;
     s+=`<path d="M-9 -52C-11 -32 ${-w+3} -14 ${-w} 0Q0 5 ${w} 0C${w-3} -14 11 -32 9 -52Z" fill="${body}"/>${[-.7,-.35,0,.35,.7].map(f=>fold(`M${f*8} -50Q${f*(w*.9)} -20 ${f*w} 0`,f<0?"#fff":dk,1.1,f<0?.16:.22)).join("")}<path d="M${-w} 0Q0 5 ${w} 0L${w-.8} -5Q0 -.4 ${-w+.8} -5Z" fill="${ac}"/><path d="M${-w+1.2} -7Q0 -2.2 ${w-1.2} -7" stroke="#fff3c4" stroke-width=".7" stroke-dasharray="1 2.2" fill="none"/>${k==="bride"?`<path d="M-17 -22Q0 -15 17 -22" stroke="${ac}" stroke-width=".9" stroke-dasharray="1.2 2" fill="none"/><path d="M-12 -38Q0 -32 12 -38" stroke="${ac}" stroke-width=".8" stroke-dasharray="1.2 2" fill="none"/>`:""}`;
@@ -409,6 +385,7 @@ function person(o){
   if(fem){s+=`<circle cx="-6.6" cy="-88.6" r=".9" fill="${ac}"/><circle cx="6.6" cy="-88.6" r=".9" fill="${ac}"/><path d="M-5 -76Q0 -72 5 -76" stroke="${ac}" stroke-width="1" fill="none"/>`;
     if(k==="bride") s+=`<path d="M0 -99.2V-97" stroke="${ac}" stroke-width=".6"/><circle cy="-96.6" r=".9" fill="${ac}"/><circle cy="-96.6" r=".4" fill="#c4162e"/><circle cx="1.1" cy="-87.4" r=".7" fill="${ac}"/>`}
   if(k==="groom") s+=`<circle cx="-6.5" cy="-88" r=".8" fill="#f6efe0"/><circle cx="6.5" cy="-88" r=".8" fill="#f6efe0"/>`;
+  if(chair)s+="</g>";
   return `<g transform="scale(.88)">${s}</g>`;
 }
 
@@ -421,10 +398,10 @@ for(let i=0;i<=22;i++){const [x,y]=bez(i/22);arch+=`<g transform="translate(${x}
 for(let i=0;i<=22;i++){const [x,y]=bez(i/22);arch+=fl(["fMg","fRs","fJs","fMg"][i%4],x,y,1.05+.12*(i%2),i*40)}
 const swing=[.1,.18,.27,.36,.45,.55,.64,.73,.82,.9];
 let gar="";swing.forEach((t,k)=>{const [x,y]=bez(t),L=34+Math.round(rnd(k)*34);let b=`<path d="M0 0V${L}" stroke="#a8864a" stroke-width=".8"/>`;for(let j=6;j<L;j+=8)b+=`<circle cy="${j}" r="3.2" fill="${j%16?"#fffaf0":"#f7e7c4"}" stroke="#e5d3a6" stroke-width=".5"/>`;b+=fl("fMg",0,L+6,.8);gar+=`<g transform="translate(${x} ${y+3})"><g class="gr" style="animation-delay:-${(k*.43).toFixed(2)}s">${b}</g></g>`});
-const chair=x=>`<g transform="translate(${x} 276)"><rect x="-19" y="-54" width="38" height="52" rx="9" fill="${G1}"/><rect x="-14" y="-48" width="28" height="40" rx="6" fill="#8e1523"/><rect x="-22" y="-12" width="44" height="12" rx="4" fill="${G1}"/><rect x="-20" y="0" width="4" height="12" fill="#a8741c"/><rect x="16" y="0" width="4" height="12" fill="#a8741c"/></g>`;
+const chair=x=>`<g transform="translate(${x} 276)"><rect x="-19" y="-76" width="38" height="74" rx="9" fill="${G1}"/><rect x="-14" y="-70" width="28" height="62" rx="6" fill="#8e1523"/><rect x="-22" y="-12" width="44" height="12" rx="4" fill="${G1}"/><rect x="-20" y="0" width="4" height="12" fill="#a8741c"/><rect x="16" y="0" width="4" height="12" fill="#a8741c"/></g>`;
 const mountains=`<path d="M0 205L45 150L78 185L128 118L182 190L232 140L282 196L338 128L392 192L436 150L480 200V260H0Z" fill="#b9cbe0" opacity=".55"/><path d="M0 228L60 178L110 214L170 160L236 222L310 170L372 218L430 176L480 220V262H0Z" fill="#9fb9a2" opacity=".6"/><path d="M128 118L112 138L128 132L140 144ZM338 128L322 148L338 142L350 154Z" fill="#fff" opacity=".7"/>`;
 const bgLayer=`<rect width="480" height="412" fill="url(#sky)"/>${mountains}<rect y="250" width="480" height="162" fill="url(#ground)"/><ellipse cx="${CX}" cy="${CY+4}" rx="158" ry="48" fill="#b3212a" opacity=".2"/><ellipse cx="${CX}" cy="${CY+4}" rx="158" ry="48" fill="none" stroke="#d9a63f" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>${chair(190)}${chair(290)}${pillar(100)}${pillar(380)}${arch}`;
-const mandapPeople=place({k:"f",c1:"#5f9a74",c2:"#3b6b50",ac:"#e0c070",bl:"#e0c070",hr:"#cfcac2",dup:"#5f9a74",pose:"sit"},190,270,.9,0)+place({k:"m",c1:"#f1e3bd",c2:"#cdb27a",ac:"#b08a2e",hr:"#dedad2",sk:"#d9a67c",mus:1,pose:"sit"},290,270,.9,-.7);
+const mandapPeople=place({k:"f",c1:"#5f9a74",c2:"#3b6b50",ac:"#e0c070",bl:"#e0c070",hr:"#2b1a12",dup:"#5f9a74",pose:"chair"},190,285,.9,0)+place({k:"m",c1:"#f1e3bd",c2:"#cdb27a",ac:"#b08a2e",hr:"#2b1a12",sk:"#d9a67c",mus:1,pose:"chair"},290,285,.9,-.7);
 const fam=[
  [{k:"f",c1:"#c4623f",c2:"#8a3a22",ac:"#e8c36a",bl:"#e8c36a",dup:"#e8c36a",pose:"bless"},30,356,1,0],
  [{k:"m",c1:"#b9cde0",c2:"#86a2c0",ac:"#e8cf86",mus:1,pose:"bless"},58,338,.94,-.4],
