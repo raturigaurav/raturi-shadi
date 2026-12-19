@@ -149,6 +149,10 @@ section:has(>.mus){padding-bottom:7.5rem}
 #tip{min-height:4.2rem;margin-top:.6rem}#tip b{display:block;color:var(--rani)}#tip.done b{font-size:1.1rem}#tip span{display:block;animation:rise2 .6s ease}
 @keyframes rise2{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.sw,.gr,.f1,.f2,.f3,.gl,.em,.pt{animation:none}}
+/* watercolour paper background (replaces the smooth gradient) */
+body{background:#f8efe7}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(images/bg-watercolor.jpg) center/cover no-repeat;animation:none}
+section{background:#fffaf4c2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
