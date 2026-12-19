@@ -166,11 +166,33 @@ section{background:#fffaf4c2;-webkit-backdrop-filter:blur(6px);backdrop-filter:b
 /* fireworks go under the Ganesh picture and the couple photo */
 header>:not(#border):not(.ganesh):not(.photoWrap){position:relative;z-index:1}
 .ganesh,.photoWrap{position:relative;z-index:8}
+
+/* top-right tools: language + light/dark toggle */
+#tools{position:fixed;top:.6rem;right:.6rem;z-index:10;display:flex;align-items:center;gap:.2rem}
+#tools #lang{position:static}
+#theme{width:42px;height:42px;padding:0;font-size:1.2rem;line-height:1;display:grid;place-items:center}
+/* dark mode (light is the default) */
+html[data-theme=dark] body{background:#150f12;color:#f1e6df}
+html[data-theme=dark] body::before{opacity:.1}
+html[data-theme=dark] section{background:#241a1dcc}
+html[data-theme=dark] h2{color:#ff8f7e}
+html[data-theme=dark] header{background:linear-gradient(#150f12e6,#150f12ee),url(images/background.jpg) center/cover;color:#f1e6df}
+html[data-theme=dark] header h1,html[data-theme=dark] .date b{color:#ff86ad}
+html[data-theme=dark] header h1 small,html[data-theme=dark] .om{color:#e0b660}
+html[data-theme=dark] #count b{color:#f0bf4a}
+html[data-theme=dark] .event h3{color:#7fd6cf}
+html[data-theme=dark] #events li,html[data-theme=dark] .band figure,html[data-theme=dark] .dance,html[data-theme=dark] #sound{background:#30232a;color:#f1e6df}
+html[data-theme=dark] #events time,html[data-theme=dark] #round,html[data-theme=dark] #tip b{color:#ff93b6}
+html[data-theme=dark] #events a{color:#7fd6cf}
+html[data-theme=dark] .tab,html[data-theme=dark] #prog button{background:#30232a;color:#f1e6df}
+html[data-theme=dark] .tab[aria-expanded=true],html[data-theme=dark] #prog button.done{background:var(--rani);color:#fff}
+html[data-theme=dark] #prog button.cur{background:#5b4521}
+html[data-theme=dark] .wide{border-color:#8a6a24}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
-<button id="lang"></button>
+<div id="tools"><button id="lang"></button><button id="theme" type="button" aria-label="Switch to dark mode" title="Dark mode">🌙</button></div>
 <button id="music" aria-label="Play or pause music">♫ ▶</button>
 <audio id="song" src="music.mp3" loop autoplay preload="auto"></audio>
 <div id="sound" hidden><button id="mute"></button><input id="vol" type="range" min="0" max="100" value="20" aria-label="Volume"></div>
@@ -649,6 +671,20 @@ setInterval(()=>{if(!playing)frame(performance.now(),"once")},400);
     if(!opened||e.target.closest("button,a,input"))return;
     page.launch(e.clientX,e.clientY);
   });
+})();
+</script>
+<script>
+// light / dark toggle: starts in light mode every time
+(()=>{
+  const root=document.documentElement,btn=document.getElementById("theme");
+  const set=d=>{
+    if(d)root.setAttribute("data-theme","dark");else root.removeAttribute("data-theme");
+    btn.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";
+    btn.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");
+    btn.title=d?"Light mode":"Dark mode";
+  };
+  set(false);
+  btn.addEventListener("click",()=>set(!root.hasAttribute("data-theme")));
 })();
 </script>
 </body>
