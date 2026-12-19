@@ -224,6 +224,10 @@ html[data-theme=dark] header .wedsWord{color:#e0b660}
 header .nm{line-height:1.45;padding:.22em .12em .18em;margin:-.25em 0 -.15em;overflow:visible}
 #cover h1{line-height:1.45;padding:.2em .12em .15em;margin-bottom:1rem}
 .venueName{white-space:pre-line;font-weight:600;font-size:clamp(1.1rem,4.4vw,1.35rem);line-height:1.5;color:#7d1230;margin:.8rem 0}.venueNote{max-width:32rem;margin:0 auto .6rem;font-size:.95rem;opacity:.85}html[data-theme=dark] .venueName{color:#f0cd78}
+.hanuman{padding:1rem 1.25rem 0;text-align:center}
+.hanuman img{display:block;width:min(260px,62vw);height:auto;margin:0 auto .4rem;filter:drop-shadow(0 8px 14px #6b3b0040)}
+.hanuman .jai{display:flex;flex-wrap:wrap;justify-content:center;column-gap:1.2rem}.hanuman p{white-space:nowrap;font-family:'Tiro Devanagari Hindi','Rozha One',serif;font-size:clamp(1rem,4.2vw,1.6rem);line-height:1.6;color:#7d1230}
+html[data-theme=dark] .hanuman p{color:#f0cd78}
 </style>
 </head>
 <body>
@@ -266,6 +270,7 @@ header .nm{line-height:1.45;padding:.22em .12em .18em;margin:-.25em 0 -.15em;ove
 <section><h2 data-t="rsvpTitle"></h2><a class="btn" id="rsvp" target="_blank" data-t="rsvpBtn"></a></section>
 <section id="phere"><h2 data-t="phereTitle"></h2><p data-t="blessing"></p><div id="phere-wrap"><svg id="stage" viewBox="0 0 480 440" role="img" aria-label="Saat phere: the couple walks seven rounds around the sacred fire"></svg><div class="ctrl"><button id="pp" type="button"></button><ol id="prog"></ol></div><p id="tip"></p></div>
 </section>
+<div class="hanuman"><img src="images/hanuman.png" alt="Shri Hanuman ji"><div class="jai"><p data-t="jai1"></p><p data-t="jai2"></p></div></div>
 <footer data-t="footer"></footer>
 
 <script>
@@ -274,17 +279,17 @@ const WEDDING_DATE = "2027-01-25T19:00:00+05:30";
 const WHATSAPP = "910000000000";           // country code + number
 const MAP_QUERY = "Hotel Chandra Palace, Akhileshwar Mandir Main Road, Bhattowala, Rishikesh, Uttarakhand";
 const TEXT = {
- en:{names:"Rahul ♥ Priyanka",phereTitle:"Saat Phere",blessing:"With the blessings of Shri Ganesh, Shiv-Parvati and Vishnu-Lakshmi",phera:"Phera",temple:"Triyuginarayan Temple, Garhwal Himalaya",pahadTitle:"A Garhwali wedding",pahad:"From the hills of Tehri Garhwal, with mangal geet, dhol-damau and mashak baja.",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",inviteA:"Dearest family and relatives,\nWith the boundless grace of the Almighty God and the auspicious blessings of our ancestors,",inviteB:"Smt. Chankhi Devi\n(wife of late Shri Sundar Lal Raturi)",inviteC:"presents her worthy grandson",groomPar:"(son of Smt. Nanda Devi and Shri Shailendra Dutt Raturi)",wedsWord:"weds",bridePar:"(daughter of Smt. Urmila Devi and Shri Khilanand Thapliyal)",inviteD:"On the auspicious occasion of their wedding celebration, we cordially invite you as per the schedule.",inviteE:"Please grace us with your presence and oblige us by showering your divine blessings upon the newlywed couple stepping onto the path of married life.",open:"Tap to open",ganesh:"॥ Shri Ganeshaya Namah ॥",
+ en:{names:"Rahul ♥ Priyanka",phereTitle:"Saat Phere",blessing:"With the blessings of Shri Ganesh, Shiv-Parvati and Vishnu-Lakshmi",phera:"Phera",temple:"Triyuginarayan Temple, Garhwal Himalaya",pahadTitle:"A Garhwali wedding",pahad:"From the hills of Tehri Garhwal, with mangal geet, dhol-damau and mashak baja.",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",inviteA:"Dearest family and relatives,\nWith the boundless grace of the Almighty God and the auspicious blessings of our ancestors,",inviteB:"Smt. Chankhi Devi\n(wife of late Shri Sundar Lal Raturi)",inviteC:"presents her worthy grandson",groomPar:"(son of Smt. Nanda Devi and Shri Shailendra Dutt Raturi)",wedsWord:"weds",bridePar:"(daughter of Smt. Urmila Devi and Shri Khilanand Thapliyal)",inviteD:"On the auspicious occasion of their wedding celebration, we cordially invite you as per the schedule.",inviteE:"Please grace us with your presence and oblige us by showering your divine blessings upon the newlywed couple stepping onto the path of married life.",open:"Tap to open",ganesh:"|| Shri Ganeshaya Namah ||",
   dateText:"Monday, 25 January 2027",venue:"Venue name, City",countTitle:"Counting down",
   storyTitle:"Our story",story:"Write a few lines about how you met.",eventsTitle:"Celebrations",
-  galleryTitle:"Moments",venueTitle:"Venue",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",venueHdr:"Hotel Chandra Palace, Rishikesh",venueAll:"All wedding functions will take place at Hotel Chandra Palace.",venueName:"Hotel Chandra Palace\nAkhileshwar Mandir Main Road, Bhattowala, Rishikesh, Uttarakhand",venueNote:"Note: The baraat will depart from Chandra Palace towards Street No. 11, Akhileshwar Mandir Marg, Bhattowalon.",
+  galleryTitle:"Moments",venueTitle:"Venue",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",jai1:"|| Jai Shri Ram ||",jai2:"|| Jai Bajrangbali ||",venueHdr:"Hotel Chandra Palace, Rishikesh",venueAll:"All wedding functions will take place at Hotel Chandra Palace.",venueName:"Hotel Chandra Palace\nAkhileshwar Mandir Main Road, Bhattowala, Rishikesh, Uttarakhand",venueNote:"Note: The baraat will depart from Chandra Palace towards Street No. 11, Akhileshwar Mandir Marg, Bhattowalon.",
   rsvpBtn:"Reply on WhatsApp",rsvpMsg:"We will be there!",footer:"With love from both families",
   units:["Days","Hours","Minutes","Seconds"],
   events:[["Sat · 23", "Saturday, January 23, 2027", "", [["Round the clock", "Guest reception", "", "", null], ["2:00 PM", "Ladies' sangeet", "Will be held at our residence in Sainik Colony, Faridabad.", "", "14:00"]]], ["Sun · 24", "Sunday, January 24, 2027", "", [["7:00 PM", "Mehndi", "", "", "19:00"]]], ["Mon · 25", "Monday, January 25, 2027", "", [["9:00 AM", "Shri Ganesh Puja & Haldi Haath", "", "", "09:00"], ["10:00 AM", "Mangal Snan (auspicious bath)", "", "", "10:00"], ["7:00 PM", "Baraat departure", "", "", "19:00"], ["As per auspicious muhurat (lagna)", "Wedding ceremony", "", "", null]]], ["Tue · 26", "Tuesday, January 26, 2027", "", [["7:00 PM", "Griha Pravesh", "Welcome of the bride and groom home.", "", "19:00"]]]]},
  hi:{names:"राहुल ♥ प्रियंका",phereTitle:"सात फेरे",blessing:"श्री गणेश, शिव-पार्वती और विष्णु-लक्ष्मी के आशीर्वाद से",phera:"फेरा",temple:"त्रियुगीनारायण मंदिर, गढ़वाल हिमालय",pahadTitle:"गढ़वाली ब्यो",pahad:"टिहरी गढ़वाल की परंपरा, मांगल गीत, ढोल-दमाऊ और मशकबाजा के संग।",dhol:"ढोल",damau:"दमाऊ",mashak:"मशकबाजा",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",inviteA:"परम स्नेही स्वजन,\nपरमपिता परमेश्वर की असीम अनुकम्पा व पितरों के शुभ आशीर्वाद से",inviteB:"श्रीमती चंखी देवी\n(धर्मपत्नी स्व० श्री सुन्दर लाल रतूड़ी)",inviteC:"अपने सुपुत्र",groomPar:"(सुपुत्र श्रीमती नन्दा देवी एवं श्री शैलेन्द्र दत्त रतूड़ी)",wedsWord:"संग",bridePar:"(श्रीमती उर्मिला देवी एवं श्री खिलानन्द थपलियाल)",inviteD:"के शुभविवाहोत्सव\nकी मांगलिक बेला पर आपको कार्यक्रमानुसार सादर आमन्त्रित करते हैं।",inviteE:"कृपया पधार कर दाम्पत्य जीवन के पथ पर अग्रसर नव-युगल को\nअपने अलौकिक आशीर्वाद से अभिसिंचित कर हमें अनुग्रहित करें",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",
   dateText:"सोमवार, 25 जनवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
   storyTitle:"हमारी कहानी",story:"आप कैसे मिले, इस बारे में कुछ पंक्तियाँ लिखें।",eventsTitle:"मांगलिक कार्यक्रम",
-  galleryTitle:"यादगार पल",venueTitle:"कार्यक्रम स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",venueHdr:"होटल चन्द्रा पैलेस, ऋषिकेश",venueAll:"समस्त वैवाहिक कार्यक्रम होटल चन्द्रा पैलेस में सम्पन्न होंगे।",venueName:"होटल चन्द्रा पैलेस\nअखिलेश्वर मन्दिर मुख्य मार्ग, भट्टोवाला, ऋषिकेश, उत्तराखण्ड",venueNote:"नोट: बारात चन्द्रा पैलेस से निकलकर गली नं. 11, अखिलश्वर मन्दिर मार्ग, भट्टोवालों को प्रस्थान करेगी।",
+  galleryTitle:"यादगार पल",venueTitle:"कार्यक्रम स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",jai1:"॥ जय श्रीराम ॥",jai2:"॥ जय बजरंगबली ॥",venueHdr:"होटल चन्द्रा पैलेस, ऋषिकेश",venueAll:"समस्त वैवाहिक कार्यक्रम होटल चन्द्रा पैलेस में सम्पन्न होंगे।",venueName:"होटल चन्द्रा पैलेस\nअखिलेश्वर मन्दिर मुख्य मार्ग, भट्टोवाला, ऋषिकेश, उत्तराखण्ड",venueNote:"नोट: बारात चन्द्रा पैलेस से निकलकर गली नं. 11, अखिलश्वर मन्दिर मार्ग, भट्टोवालों को प्रस्थान करेगी।",
   rsvpBtn:"व्हाट्सऐप पर बताएँ",rsvpMsg:"हम अवश्य आएँगे!",footer:"दोनों परिवारों की ओर से सप्रेम",
   units:["दिन","घंटे","मिनट","सेकंड"],
   events:[["शनि · 23", "शनिवार, दिनांक 23 जनवरी 2027", "", [["हर-पल", "अतिथि सत्कार", "", "", null], ["मध्याह्न 02.00 बजे", "महिला संगीत", "हमारे निवास स्थान सैनिक कालोनी, फरीदाबाद में होगा।", "", "14:00"]]], ["रवि · 24", "रविवार, दिनांक 24 जनवरी 2027", "", [["सायं 07.00 बजे", "मेहन्दी", "", "", "19:00"]]], ["सोम · 25", "सोमवार, दिनांक 25 जनवरी 2027", "", [["प्रातः 09.00 बजे", "श्री गणेश पूजन एवं हल्दी हाथ", "", "", "09:00"], ["प्रातः 10.00 बजे", "मंगल स्नान", "", "", "10:00"], ["सायं 07.00 बजे", "बारात प्रस्थान", "", "", "19:00"], ["शुभ-लग्नानुसार", "विवाह संस्कार", "", "", null]]], ["मंगल · 26", "मंगलवार, दिनांक 26 जनवरी 2027", "", [["रात्रि 07.00 बजे", "वर-वधू गृह प्रवेश", "", "", "19:00"]]]]}
@@ -301,6 +306,7 @@ function render(){
   $("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAP_QUERY);
   $("#rsvp").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.rsvpMsg)}`;
   tick();
+  label();
 }
 let openDay=-1;   // which date is expanded (-1 = none)
 function showDays(){
@@ -359,7 +365,7 @@ const song=$("#song");
 song.volume=.2;
 song.muted=false;
 const play=()=>song.play().catch(()=>{});
-const label=()=>{const off=song.muted||song.paused;$("#music").textContent=off?"🔇":"🔊";$("#mute").textContent=off?"Unmute":"Mute"};
+const label=()=>{const off=song.muted||song.paused;$("#music").textContent=off?"🔇":"🔊";$("#mute").textContent=lang==="hi"?(off?"आवाज़ चालू":"म्यूट"):(off?"Unmute":"Mute")};
 song.onplay=song.onpause=song.onvolumechange=label;
 play();label();
 addEventListener("click",e=>{if(!e.target.closest("#music,#sound"))play()},{once:true,capture:true});
