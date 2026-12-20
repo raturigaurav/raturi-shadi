@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rahul Weds Priyanka</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Rozha+One&family=Mukta:wght@400;600&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -91,7 +92,7 @@ div.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radiu
 #border img:first-child{left:0}#border img:last-child{right:0;animation-delay:-1.5s}
 #sound{position:fixed;top:3.8rem;left:.6rem;z-index:10;background:#fff;border-radius:14px;padding:.4rem .6rem;box-shadow:0 4px 16px #0004}
 #sound:not([hidden]){display:flex;align-items:center}#vol{width:120px;accent-color:var(--rani)}
-:root{color-scheme:only light}
+html{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
 /* opening page: whole picture visible, soft blurred fill around it */
 /* own-drawn border: mango and banana leaves, shubh flowers, bells */
 #border{height:110px;background:url(images/garland.svg) repeat-x top/240px 110px}
@@ -241,6 +242,22 @@ html[data-theme=dark] #cover h1{background:linear-gradient(180deg,#fff0b8,#e2b04
 #cover h1.coverNames{font-size:9.4cqw;line-height:1.25;padding:0;margin:0 0 3.4cqw}
 #cover h1.coverNames span{display:block;white-space:nowrap;padding:.1em .14em}
 #cover h1.coverNames .wd{font-size:.6em;text-transform:capitalize;line-height:1.1;padding:0 .14em}
+
+/* refined dark theme: warm midnight plum + champagne gold */
+html[data-theme=dark] body{background:radial-gradient(120% 70% at 50% 0%,#2b1822 0%,#1b1115 55%,#120c0f 100%) fixed;color:#f2e7dc}
+html[data-theme=dark] body::before{opacity:0}
+html[data-theme=dark] section{background:#2a1b21d9;border:1px solid #f0cd7824;box-shadow:0 12px 32px #0007}
+html[data-theme=dark] h2{color:#f0cf8a}
+html[data-theme=dark] header{background:transparent}
+html[data-theme=dark] header::after{opacity:.38}
+html[data-theme=dark] #events li,html[data-theme=dark] .band figure,html[data-theme=dark] .dance,html[data-theme=dark] #sound{background:#35252c;border:1px solid #f0cd7826;color:#f2e7dc}
+html[data-theme=dark] .tab,html[data-theme=dark] #prog button{background:#35252c;border-color:#b98a3a;color:#f2e7dc}
+html[data-theme=dark] .tab[aria-expanded=true]{background:#e2b04a;border-color:#e2b04a;color:#2a1508}
+html[data-theme=dark] #events time,html[data-theme=dark] #round,html[data-theme=dark] #tip b{color:#f0cf8a}
+html[data-theme=dark] #events a,html[data-theme=dark] .event h3{color:#9fdcd5}
+html[data-theme=dark] header .par,html[data-theme=dark] .venueNote{color:#e3d4c6}
+html[data-theme=dark] #count b,html[data-theme=dark] .date b{color:#f0cf8a}
+html[data-theme=dark] footer{background:#0f1716}
 </style>
 </head>
 <body>
@@ -742,7 +759,7 @@ setInterval(()=>{if(!playing)frame(performance.now(),"once")},400);
 })();
 </script>
 <script>
-// light / dark toggle: starts in light mode every time
+// light / dark toggle: follows the phone/laptop setting on first visit, then remembers the choice
 (()=>{
   const root=document.documentElement,btn=document.getElementById("theme");
   const set=d=>{
@@ -751,8 +768,9 @@ setInterval(()=>{if(!playing)frame(performance.now(),"once")},400);
     btn.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");
     btn.title=d?"Light mode":"Dark mode";
   };
-  set(false);
-  btn.addEventListener("click",()=>set(!root.hasAttribute("data-theme")));
+  set(root.hasAttribute("data-theme"));
+  btn.addEventListener("click",()=>{const d=!root.hasAttribute("data-theme");set(d);try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}});
+  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{if(!localStorage.getItem("theme"))set(e.matches)})}catch(e){}
 })();
 </script>
 </body>
