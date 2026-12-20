@@ -413,11 +413,15 @@ html:not([data-theme=dark]) #nmPick.on{display:flex}
 #nmPick button{display:flex;align-items:center;gap:.3rem;padding:.3rem .55rem;border-radius:999px;font:500 12px/1 'Jost',sans-serif;letter-spacing:0;background:#fff;border:1.5px solid #c9962f;color:#4a0d1a;box-shadow:none;cursor:pointer}
 #nmPick button i{width:14px;height:14px;border-radius:50%;border:1px solid #0004;display:inline-block}
 #nmPick button.sel{background:#4a0d1a;color:#fff}
-html:not([data-theme=dark])[data-nm] header .nm,html:not([data-theme=dark])[data-nm] header h1.nm{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important;color:var(--nmc)!important;-webkit-text-fill-color:var(--nmc)!important;-webkit-text-stroke:.6px var(--nmc);text-shadow:var(--nms,0 1px 0 #fff8)!important}
-html[data-nm="1"]{--nmc:#7a0e2c;--nms:0 1px 0 #fff8,0 3px 10px #7a0e2c33}
-html[data-nm="2"]{--nmc:#1b2b6b;--nms:0 1px 0 #fff8,0 3px 10px #1b2b6b33}
-html[data-nm="3"]{--nmc:#0d5a43;--nms:0 1px 0 #fff8,0 3px 10px #0d5a4333}
-html[data-nm="4"]{--nmc:#5a0a22;--nms:0 0 1px #e3b04a,0 2px 0 #e3b04a,0 4px 12px #d4a13a88}
+html:not([data-theme=dark])[data-nm] header .nm,html:not([data-theme=dark])[data-nm] header h1.nm{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important;color:var(--nmc)!important;-webkit-text-fill-color:var(--nmc)!important;-webkit-text-stroke:.7px var(--nmk,var(--nmc));text-shadow:var(--nms,0 1px 0 #fff8)!important}
+html[data-nm="1"]{--nmc:#4b1d6e;--nmk:#4b1d6e;--nms:0 1px 0 #fff8,0 3px 10px #4b1d6e44}
+html[data-nm="2"]{--nmc:#0a5563;--nmk:#0a5563;--nms:0 1px 0 #fff8,0 3px 10px #0a556344}
+html[data-nm="3"]{--nmc:#a3112e;--nmk:#a3112e;--nms:0 1px 0 #fff8,0 3px 10px #a3112e44}
+html[data-nm="4"]{--nmc:#e3b04a;--nmk:#5a0a22;--nms:0 1px 1px #5a0a22,0 3px 8px #5a0a2255}
+html[data-nm="5"]{--nmc:#14214f;--nmk:#14214f;--nms:0 1px 0 #e3b04a,0 3px 10px #d4a13a88}
+html[data-nm="6"]{--nmc:#a0185f;--nmk:#a0185f;--nms:0 1px 0 #fff8,0 3px 10px #a0185f44}
+html[data-nm="7"]{--nmc:#c4530a;--nmk:#c4530a;--nms:0 1px 0 #fff8,0 3px 10px #c4530a44}
+html[data-nm="8"]{--nmc:#1d130c;--nmk:#1d130c;--nms:0 1px 0 #e3b04a,0 3px 10px #d4a13a99}
 </style>
 </head>
 <body>
@@ -963,13 +967,18 @@ setInterval(()=>{if(!playing)frame(performance.now(),"once")},400);
 })();
 </script>
 <div id="nmPick" aria-label="Choose name colour"><b>Name colour:</b>
-<button data-n="1"><i style="background:#7a0e2c"></i>1 Burgundy</button>
-<button data-n="2"><i style="background:#1b2b6b"></i>2 Royal Navy</button>
-<button data-n="3"><i style="background:#0d5a43"></i>3 Emerald</button>
-<button data-n="4"><i style="background:linear-gradient(135deg,#5a0a22 60%,#e3b04a)"></i>4 Maroon + Gold</button></div>
+<button data-n="1"><i style="background:#4b1d6e"></i>1 Royal Purple</button>
+<button data-n="2"><i style="background:#0a5563"></i>2 Peacock Teal</button>
+<button data-n="3"><i style="background:#a3112e"></i>3 Ruby Red</button>
+<button data-n="4"><i style="background:linear-gradient(135deg,#e3b04a 55%,#5a0a22)"></i>4 Gold + Maroon</button>
+<button data-n="5"><i style="background:linear-gradient(135deg,#14214f 60%,#e3b04a)"></i>5 Midnight + Gold</button>
+<button data-n="6"><i style="background:#a0185f"></i>6 Rani Pink</button>
+<button data-n="7"><i style="background:#c4530a"></i>7 Kesari Saffron</button>
+<button data-n="8"><i style="background:linear-gradient(135deg,#1d130c 60%,#e3b04a)"></i>8 Black + Gold</button>
+</div>
 <script>(function(){var r=document.documentElement,box=document.getElementById("nmPick"),s="1";
-try{s=localStorage.getItem("nmColor")||"1"}catch(e){}
-function set(n){r.setAttribute("data-nm",n);box.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x.dataset.n==n)});try{localStorage.setItem("nmColor",n)}catch(e){}}
+try{s=localStorage.getItem("nmColor2")||"1"}catch(e){}
+function set(n){r.setAttribute("data-nm",n);box.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x.dataset.n==n)});try{localStorage.setItem("nmColor2",n)}catch(e){}}
 box.addEventListener("click",function(e){var t=e.target.closest("button");if(t)set(t.dataset.n)});
 set(s);box.classList.add("on");})();</script>
 </body>
