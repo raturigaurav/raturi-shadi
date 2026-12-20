@@ -406,6 +406,18 @@ html[lang=hi] h2,html[lang=hi] .cvDate,html[lang=hi] .hostLbl{font-family:'Tiro 
 .btn,button{font-family:'Jost','Hind',sans-serif;font-weight:500;letter-spacing:.06em}
 .inv,.par,.venueNote,.venueAll,.hostLine{font-weight:300;letter-spacing:.02em}
 .inv.invName,.venueName{font-weight:500}
+/* TEMP colour picker for the names (light mode). Delete this block + #nmPick + its script once you choose. */
+#nmPick{position:fixed;left:10px;bottom:10px;z-index:90;display:none;gap:.35rem;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 20px);padding:.4rem .5rem;background:#fffaf0ee;border:1.5px solid #c9962f;border-radius:14px;box-shadow:0 6px 18px #0003;font:500 12px/1.2 'Jost',sans-serif;color:#4a0d1a}
+html:not([data-theme=dark]) #nmPick.on{display:flex}
+#nmPick b{font-weight:600;margin-right:.2rem}
+#nmPick button{display:flex;align-items:center;gap:.3rem;padding:.3rem .55rem;border-radius:999px;font:500 12px/1 'Jost',sans-serif;letter-spacing:0;background:#fff;border:1.5px solid #c9962f;color:#4a0d1a;box-shadow:none;cursor:pointer}
+#nmPick button i{width:14px;height:14px;border-radius:50%;border:1px solid #0004;display:inline-block}
+#nmPick button.sel{background:#4a0d1a;color:#fff}
+html:not([data-theme=dark])[data-nm] header .nm,html:not([data-theme=dark])[data-nm] header h1.nm{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important;color:var(--nmc)!important;-webkit-text-fill-color:var(--nmc)!important;-webkit-text-stroke:.6px var(--nmc);text-shadow:var(--nms,0 1px 0 #fff8)!important}
+html[data-nm="1"]{--nmc:#7a0e2c;--nms:0 1px 0 #fff8,0 3px 10px #7a0e2c33}
+html[data-nm="2"]{--nmc:#1b2b6b;--nms:0 1px 0 #fff8,0 3px 10px #1b2b6b33}
+html[data-nm="3"]{--nmc:#0d5a43;--nms:0 1px 0 #fff8,0 3px 10px #0d5a4333}
+html[data-nm="4"]{--nmc:#5a0a22;--nms:0 0 1px #e3b04a,0 2px 0 #e3b04a,0 4px 12px #d4a13a88}
 </style>
 </head>
 <body>
@@ -950,5 +962,15 @@ setInterval(()=>{if(!playing)frame(performance.now(),"once")},400);
   try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{if(!localStorage.getItem("theme"))set(e.matches)})}catch(e){}
 })();
 </script>
+<div id="nmPick" aria-label="Choose name colour"><b>Name colour:</b>
+<button data-n="1"><i style="background:#7a0e2c"></i>1 Burgundy</button>
+<button data-n="2"><i style="background:#1b2b6b"></i>2 Royal Navy</button>
+<button data-n="3"><i style="background:#0d5a43"></i>3 Emerald</button>
+<button data-n="4"><i style="background:linear-gradient(135deg,#5a0a22 60%,#e3b04a)"></i>4 Maroon + Gold</button></div>
+<script>(function(){var r=document.documentElement,box=document.getElementById("nmPick"),s="1";
+try{s=localStorage.getItem("nmColor")||"1"}catch(e){}
+function set(n){r.setAttribute("data-nm",n);box.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x.dataset.n==n)});try{localStorage.setItem("nmColor",n)}catch(e){}}
+box.addEventListener("click",function(e){var t=e.target.closest("button");if(t)set(t.dataset.n)});
+set(s);box.classList.add("on");})();</script>
 </body>
 </html>
