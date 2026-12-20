@@ -265,9 +265,39 @@ html[data-theme=dark] footer{background:#0f1716}
 @media (prefers-color-scheme:dark){:root{--site-dark-aware:1}}
 @media (prefers-color-scheme:light){:root{--site-dark-aware:1}}
 /* names: plain solid colour (gradient-clipped text turns muddy when a browser force-darkens backgrounds) */
-header h1,header .nm,#cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#8a1538!important;-webkit-text-fill-color:#8a1538!important;filter:none!important;text-shadow:0 1px 0 #fff9,0 3px 10px #8a153933}
+@media (prefers-color-scheme:dark){html:not([data-theme=dark]) header h1,html:not([data-theme=dark]) header .nm,html:not([data-theme=dark]) #cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#8a1538!important;-webkit-text-fill-color:#8a1538!important;filter:none!important;text-shadow:0 1px 0 #fff9,0 3px 10px #8a153933}}
 #cover h1 span{color:inherit}
-html[data-theme=dark] header h1,html[data-theme=dark] header .nm,html[data-theme=dark] #cover h1{color:#f6d98f!important;-webkit-text-fill-color:#f6d98f!important;text-shadow:0 2px 10px #000a,0 0 18px #e2b04a40}
+
+/* ===== DARK THEME v3: deep wine + antique gold (light theme untouched) ===== */
+html[data-theme=dark] body{background:linear-gradient(165deg,#4b1026 0%,#2f0b1a 45%,#1d0711 100%) fixed;color:#f9eadb}
+html[data-theme=dark] body::before{opacity:0}
+html[data-theme=dark] section{background:linear-gradient(180deg,#4d1b2fd9,#3b1423d9);border:1px solid #e2b04a40;box-shadow:0 14px 34px #0009,inset 0 1px 0 #ffffff14}
+html[data-theme=dark] h2{color:#f6d98f}
+html[data-theme=dark] section h2::after{color:#e8b94f}
+html[data-theme=dark] header{background:transparent;color:#f9eadb}
+html[data-theme=dark] header::after{opacity:.3}
+html[data-theme=dark] header::before{opacity:.22}
+html[data-theme=dark] header h1,html[data-theme=dark] header .nm,html[data-theme=dark] #cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important;color:#ffe3a0!important;-webkit-text-fill-color:#ffe3a0!important;text-shadow:0 2px 12px #00000099,0 0 22px #e8b94f55}
+html[data-theme=dark] header .wedsWord,html[data-theme=dark] header h1 small,html[data-theme=dark] .om{color:#f0bf6a}
+html[data-theme=dark] .date b,html[data-theme=dark] #count b{color:#ffd98a}
+html[data-theme=dark] .shloka,html[data-theme=dark] .inv.invName{color:#ffd98a}
+html[data-theme=dark] .inv{color:#f9eadb}
+html[data-theme=dark] header .par,html[data-theme=dark] .venueNote,html[data-theme=dark] .venueAll{color:#ecd9c9}
+html[data-theme=dark] .venueName{color:#ffd98a}
+html[data-theme=dark] #events li,html[data-theme=dark] .band figure,html[data-theme=dark] .dance,html[data-theme=dark] #sound{background:#4f2033;border:1px solid #e2b04a38;color:#f9eadb}
+html[data-theme=dark] .tab,html[data-theme=dark] #prog button{background:#4f2033;border-color:#d9a63f;color:#f9eadb}
+html[data-theme=dark] .tab[aria-expanded=true]{background:#e8b94f;border-color:#e8b94f;color:#3a1008}
+html[data-theme=dark] #prog button.cur{background:#7a5a22;color:#fff}
+html[data-theme=dark] #events time,html[data-theme=dark] #round,html[data-theme=dark] #tip b{color:#f6d98f}
+html[data-theme=dark] #events a,html[data-theme=dark] .event h3{color:#f4c97a}
+html[data-theme=dark] #events ol{border-left-color:#d9a63f}
+html[data-theme=dark] button,html[data-theme=dark] .btn{background:#e8b94f;color:#3a1008}
+html[data-theme=dark] #pp{background:#a3173f;color:#fff}
+html[data-theme=dark] .hanuman p{color:#ffd98a}
+html[data-theme=dark] footer{background:#16050e;color:#e9d3b4}
+html[data-theme=dark] #cover{background:#2a0b17}
+html[data-theme=dark] #cover::before{background:linear-gradient(#2a0b17d9,#2a0b17d9),url(images/front_bg.png) center/cover;filter:blur(26px)}
+html[data-theme=dark] #cover .stage{background-image:linear-gradient(#2b0a178f,#2b0a178f),url(images/front_bg.png);background-size:100% 100%}
 </style>
 </head>
 <body>
