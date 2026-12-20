@@ -442,12 +442,10 @@ html[data-theme=dark] h2,html[data-theme=dark] .hostLbl{background:none!importan
 .cvCn{width:44px;height:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23f0c75e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 45V15C3 8 8 3 15 3H45'/%3E%3Cpath d='M9 45V17C9 12 12 9 17 9H45' opacity='.5'/%3E%3Ccircle cx='9' cy='9' r='3.2' fill='%23f0c75e' stroke='none'/%3E%3C/g%3E%3C/svg%3E")}
 .cvCn.tl{top:18px;left:18px}.cvCn.tr{top:18px;right:18px;transform:scaleX(-1)}.cvCn.bl{bottom:18px;left:18px;transform:scaleY(-1)}.cvCn.br{bottom:18px;right:18px;transform:scale(-1,-1)}
 @media (max-aspect-ratio:3/5){.coverTop{padding-top:3.2rem!important}}
-#cover .zone{isolation:isolate}
-#cover .zone::before{content:"";position:absolute;inset:-5% -7%;z-index:-1;border-radius:20px;background:linear-gradient(180deg,#fffaf0f2,#fdefd3f2);border:1.5px solid #d4a13a;box-shadow:inset 0 0 0 4px #fffaf0,inset 0 0 0 5px #d4a13a66,0 12px 28px #3a0a1855}
-#cover h1.coverNames{background:linear-gradient(180deg,#8f1238,#58091f);-webkit-background-clip:text;background-clip:text;filter:none}
-#cover h1.coverNames span{-webkit-text-stroke:.7px #6e0f24}
-#cover h1.coverNames .wd{-webkit-text-stroke:.4px #7a5410}
-html[data-theme=dark] #cover .zone::before{background:linear-gradient(180deg,#4a1226f2,#2f0b1af2);border-color:#e8b94f;box-shadow:inset 0 0 0 4px #2a0814,inset 0 0 0 5px #e8b94f66,0 12px 28px #000b}
+#cover h1.coverNames{background:linear-gradient(180deg,#85102f,#4d071a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 2px #fffdf6) drop-shadow(0 0 7px #fffaf0) drop-shadow(0 0 14px #fffaf0cc)}
+#cover h1.coverNames span{-webkit-text-stroke:1px #5a0a1d;paint-order:stroke fill}
+#cover h1.coverNames .wd{-webkit-text-stroke:.6px #6b4509}
+html[data-theme=dark] #cover h1.coverNames{filter:drop-shadow(0 2px 3px #000d) drop-shadow(0 0 12px #000a)}
 html[data-theme=dark] #cover h1.coverNames span{-webkit-text-stroke:.5px #ffe3a0}
 </style>
 </head>
