@@ -24,8 +24,6 @@ button,.btn{font:600 1rem Mukta,sans-serif;background:var(--gold);color:var(--de
 header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;background:var(--teal);color:var(--paper);padding:4rem 1rem}
 header h1{font-size:clamp(2.6rem,11vw,5rem);color:var(--gold)}
 .photo{width:min(280px,75vw);aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 12px 12px;border:5px solid var(--gold);background:var(--deep)}
-#count{display:flex;justify-content:center;gap:1.5rem}
-#count b{display:block;font:2.4rem 'Rozha One';color:var(--teal)}
 .event{border-top:2px solid var(--gold);padding:1.5rem 0}
 .event h3{font-size:1.5rem;color:var(--teal)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem}
@@ -179,7 +177,6 @@ html[data-theme=dark] h2{color:#ff8f7e}
 html[data-theme=dark] header{background:linear-gradient(#150f12e6,#150f12ee),url(images/background.jpg) center/cover;color:#f1e6df}
 html[data-theme=dark] header h1,html[data-theme=dark] .date b{color:#ff86ad}
 html[data-theme=dark] header h1 small,html[data-theme=dark] .om{color:#e0b660}
-html[data-theme=dark] #count b{color:#f0bf4a}
 html[data-theme=dark] .event h3{color:#7fd6cf}
 html[data-theme=dark] #events li,html[data-theme=dark] .band figure,html[data-theme=dark] .dance,html[data-theme=dark] #sound{background:#30232a;color:#f1e6df}
 html[data-theme=dark] #events time,html[data-theme=dark] #round,html[data-theme=dark] #tip b{color:#ff93b6}
@@ -318,10 +315,6 @@ button:hover,.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .tab,#prog button{background:#fffaf0;border:1.5px solid #c9962f;color:#6e0f24;box-shadow:none;text-shadow:none}
 .tab[aria-expanded=true],#prog button.done{background:linear-gradient(180deg,#a3173f,#6e0f24);border-color:#e3b04a;color:#ffe9a6}
 #prog button.cur{background:#ffe9a8;border-color:#8a1538;color:#6e0f24}
-/* countdown in jharokha arches */
-#count{gap:.9rem;flex-wrap:wrap}
-#count>div{min-width:76px;padding:.9rem .6rem .6rem;border:1.5px solid #c9962f;border-radius:999px 999px 14px 14px;background:linear-gradient(180deg,#fffdf5,#fbeccb);box-shadow:inset 0 0 0 3px #fff8ea,inset 0 0 0 4px #d4a13a55,0 8px 16px #6e0f2420;color:#6e0f24}
-#count b{color:#6e0f24}
 /* timeline */
 #events li{background:linear-gradient(180deg,#fffdf6,#fff3dc);border:1.5px solid #d4a13a88;box-shadow:inset 0 0 0 3px #fffaf0,0 6px 14px #6e0f2418}
 #events li::before{border-radius:2px;transform:rotate(45deg);background:#8a1538;box-shadow:0 0 0 3px #f6dc8f}
@@ -348,8 +341,6 @@ html[data-theme=dark] section{background:linear-gradient(180deg,#4a1226ee,#33091
 html[data-theme=dark] section::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='translate(0 0) scale(1 1)' fill='none' stroke='%23e8b94f' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 45V15C3 8 8 3 15 3H45'/%3E%3Cpath d='M9 45V17C9 12 12 9 17 9H45' opacity='.5'/%3E%3Ccircle cx='9' cy='9' r='3.4' fill='%23e8b94f' stroke='none'/%3E%3Cpath d='M17 17c5 0 8-3 8-8M17 17c0-5-3-8-8-8'/%3E%3Cpath d='M24 3c0 6 4 10 10 10' opacity='.65'/%3E%3Cpath d='M3 24c6 0 10 4 10 10' opacity='.65'/%3E%3C/g%3E%3C/svg%3E") left top/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='translate(48 0) scale(-1 1)' fill='none' stroke='%23e8b94f' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 45V15C3 8 8 3 15 3H45'/%3E%3Cpath d='M9 45V17C9 12 12 9 17 9H45' opacity='.5'/%3E%3Ccircle cx='9' cy='9' r='3.4' fill='%23e8b94f' stroke='none'/%3E%3Cpath d='M17 17c5 0 8-3 8-8M17 17c0-5-3-8-8-8'/%3E%3Cpath d='M24 3c0 6 4 10 10 10' opacity='.65'/%3E%3Cpath d='M3 24c6 0 10 4 10 10' opacity='.65'/%3E%3C/g%3E%3C/svg%3E") right top/44px 44px no-repeat}
 html[data-theme=dark] section::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='translate(0 48) scale(1 -1)' fill='none' stroke='%23e8b94f' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 45V15C3 8 8 3 15 3H45'/%3E%3Cpath d='M9 45V17C9 12 12 9 17 9H45' opacity='.5'/%3E%3Ccircle cx='9' cy='9' r='3.4' fill='%23e8b94f' stroke='none'/%3E%3Cpath d='M17 17c5 0 8-3 8-8M17 17c0-5-3-8-8-8'/%3E%3Cpath d='M24 3c0 6 4 10 10 10' opacity='.65'/%3E%3Cpath d='M3 24c6 0 10 4 10 10' opacity='.65'/%3E%3C/g%3E%3C/svg%3E") left bottom/44px 44px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg transform='translate(48 48) scale(-1 -1)' fill='none' stroke='%23e8b94f' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 45V15C3 8 8 3 15 3H45'/%3E%3Cpath d='M9 45V17C9 12 12 9 17 9H45' opacity='.5'/%3E%3Ccircle cx='9' cy='9' r='3.4' fill='%23e8b94f' stroke='none'/%3E%3Cpath d='M17 17c5 0 8-3 8-8M17 17c0-5-3-8-8-8'/%3E%3Cpath d='M24 3c0 6 4 10 10 10' opacity='.65'/%3E%3Cpath d='M3 24c6 0 10 4 10 10' opacity='.65'/%3E%3C/g%3E%3C/svg%3E") right bottom/44px 44px no-repeat}
 html[data-theme=dark] h2{background:linear-gradient(180deg,#fff3c2,#ecc063 55%,#c58a2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none;filter:drop-shadow(0 2px 6px #0008)}
-html[data-theme=dark] #count>div{background:linear-gradient(180deg,#5a1830,#3a0e20);border-color:#d4a13a;box-shadow:inset 0 0 0 3px #2a0814,inset 0 0 0 4px #e3b04a55,0 8px 18px #0008;color:#f6dfa0}
-html[data-theme=dark] #count b{color:#ffe08f}
 html[data-theme=dark] #events li{background:linear-gradient(180deg,#5a1830,#451226);border:1.5px solid #e3b04a55;box-shadow:inset 0 0 0 3px #2a0814,0 6px 16px #0007}
 html[data-theme=dark] #events li::before{background:#e8b94f;box-shadow:0 0 0 3px #7a1d3a}
 html[data-theme=dark] #events time{color:#ffe08f}
@@ -485,10 +476,9 @@ html[data-theme=dark] #cover h1.coverNames span{-webkit-text-stroke:.5px #ffe3a0
   <div class="photoWrap"><canvas id="fxPhoto"></canvas><div class="photo"><img id="couple" alt="Rahul and Priyanka"></div></div>
 </header>
 <section class="hostSec"><h2 data-t="hostTitle"></h2><p class="hostLine" data-t="hostLine"></p><p class="hostLbl" data-t="hostLbl"></p><p class="venueName hostNames" data-t="hostNames"></p></section>
-<section><h2 data-t="countTitle"></h2><div id="count"></div></section>
 <section><h2 data-t="eventsTitle"></h2><div id="events"></div></section>
-<section><h2 data-t="venueTitle"></h2><p class="venueAll" data-t="venueAll"></p><p class="venueName" data-t="venueName"></p><a class="btn" id="map" target="_blank" data-t="mapBtn"></a></section>
-<section><h2 data-t="baraatTitle"></h2><p class="venueNote baraatNote" data-t="venueNote"></p><a class="btn" id="baraatMap" target="_blank" data-t="baraatBtn"></a></section>
+<section><h2 data-t="venueTitle"></h2><p class="venueAll" data-t="venueAll"></p><p class="venueName" data-t="venueName"></p></section>
+<section><h2 data-t="baraatTitle"></h2><p class="venueNote baraatNote" data-t="venueNote"></p></section>
 <section><h2 data-t="rsvpTitle"></h2><a class="btn" id="rsvp" target="_blank" data-t="rsvpBtn"></a></section>
 <section id="phere"><h2 data-t="phereTitle"></h2><p data-t="blessing"></p><div id="phere-wrap"><svg id="stage" viewBox="0 0 480 440" role="img" aria-label="Saat phere: the couple walks seven rounds around the sacred fire"></svg><div class="ctrl"><button id="pp" type="button"></button><ol id="prog"></ol></div><p id="tip"></p></div>
 </section>
@@ -502,17 +492,17 @@ const WHATSAPP = "910000000000";           // country code + number
 const BARAAT_TO = "Akhileshwar Mandir Marg, Bhattowala, Rishikesh, Uttarakhand";
 const MAP_QUERY = "Hotel Chandra Palace, Akhileshwar Mandir Main Road, Bhattowala, Rishikesh, Uttarakhand";
 const TEXT = {
- en:{names:"Rahul ♥ Priyanka",phereTitle:"Saat Phere",blessing:"With the blessings of Shri Ganesh, Shiv-Parvati and Vishnu-Lakshmi",phera:"Phera",temple:"Triyuginarayan Temple, Garhwal Himalaya",hostTitle:"With Love & Blessings",hostLine:"Your presence will make our joy complete.",hostLbl:"Host:",hostNames:"Smt. Nanda Devi and Shri Shailendra Dutt Raturi\nand Gaurav Raturi",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",inviteA:"Dearest family and relatives,\nWith the boundless grace of the Almighty God and the auspicious blessings of our ancestors,",inviteB:"Smt. Chankhi Devi\n(wife of late Shri Sundar Lal Raturi)",inviteC:"presents her worthy grandson",groomPar:"(son of Smt. Nanda Devi and Shri Shailendra Dutt Raturi)",wedsWord:"weds",bridePar:"(daughter of Smt. Urmila Devi and Shri Khilanand Thapliyal)",inviteD:"On the auspicious occasion of their wedding celebration, we cordially invite you as per the schedule.",inviteE:"Please grace us with your presence and oblige us by showering your divine blessings upon the newlywed couple stepping onto the path of married life.",open:"Tap to open",ganesh:"|| Shri Ganeshaya Namah ||",saveDate:"Save the Date",
-  dateText:"Monday, 25 January 2027",venue:"Venue name, City",countTitle:"Counting down",
-  baraatTitle:"Baraat Procession Route",baraatBtn:"View route on Google Maps",eventsTitle:"Celebrations",
-  venueTitle:"Venue",mapBtn:"Open in Google Maps",rsvpTitle:"Will you join us?",jai1:"|| Jai Shri Ram ||",jai2:"|| Jai Bajrangbali ||",venueHdr:"Hotel Chandra Palace, Rishikesh",venueAll:"All wedding functions will take place at Hotel Chandra Palace.",venueName:"Hotel Chandra Palace\nAkhileshwar Mandir Main Road, Bhattowala, Rishikesh, Uttarakhand",venueNote:"The baraat will depart from Chandra Palace towards Street No. 11, Akhileshwar Mandir Marg, Bhattowalon.",
+ en:{names:"Rahul ♥ Priyanka",phereTitle:"Saat Phere",blessing:"With the blessings of Shri Ganesh, Shiv-Parvati and Vishnu-Lakshmi",phera:"Phera",temple:"Triyuginarayan Temple, Garhwal Himalaya",hostTitle:"With Love & Blessings",hostLine:"Your presence will make our joy complete.",hostLbl:"Host:",hostNames:"Smt. Nanda Devi\nShri Shailendra Dutt Raturi\nGaurav Raturi",dhol:"Dhol",damau:"Damau",mashak:"Mashak Baja",groom:"Rahul",bride:"Priyanka",day:"Monday",month:"January 2027",weds:"Rahul Weds Priyanka",inviteA:"Dearest family and relatives,\nWith the boundless grace of God and the auspicious blessings of our ancestors,",inviteB:"Smt. Chankhi Devi\n(wife of late Shri Sundar Lal Raturi)",inviteC:"presents her worthy grandson",groomPar:"(son of Smt. Nanda Devi and Shri Shailendra Dutt Raturi)",wedsWord:"weds",bridePar:"(daughter of Smt. Urmila Devi and Shri Khilanand Thapliyal)",inviteD:"On the auspicious occasion of their wedding celebration, we cordially invite you as per the schedule.",inviteE:"Please grace us with your presence and oblige us by showering your divine blessings upon the newlywed couple stepping onto the path of married life.",open:"Tap to open",ganesh:"|| Shri Ganeshaya Namah ||",saveDate:"Save the Date",
+  dateText:"Monday, 25 January 2027",venue:"Venue name, City",
+  baraatTitle:"Baraat Procession Route",eventsTitle:"Celebrations",
+  venueTitle:"Venue",rsvpTitle:"Contact Us",jai1:"|| Jai Shri Ram ||",jai2:"|| Jai Bajrangbali ||",venueHdr:"Akhileshwar Mandir Marg, Bhattowalon., Rishikesh, Uttarakhand",venueAll:"All wedding functions will take place at Hotel Chandra Palace.",venueName:"Hotel Chandra Palace\nAkhileshwar Mandir Main Road, Bhattowala, Rishikesh, Uttarakhand",venueNote:"The baraat will depart from Chandra Palace towards Street No. 11, Akhileshwar Mandir Marg, Bhattowalon.",
   rsvpBtn:"Reply on WhatsApp",rsvpMsg:"We will be there!",footer:"With love from both families",
   units:["Days","Hours","Minutes","Seconds"],
   events:[["Sat · 23", "Saturday, January 23, 2027", "", [["Round the clock", "Guest reception", "", "", null], ["2:00 PM", "Ladies' sangeet", "Will be held at our residence in Sainik Colony, Faridabad.", "", "14:00"]]], ["Sun · 24", "Sunday, January 24, 2027", "", [["7:00 PM", "Mehndi", "", "", "19:00"]]], ["Mon · 25", "Monday, January 25, 2027", "", [["9:00 AM", "Shri Ganesh Puja & Haldi Haath", "", "", "09:00"], ["10:00 AM", "Mangal Snan (auspicious bath)", "", "", "10:00"], ["7:00 PM", "Baraat departure", "", "", "19:00"], ["As per auspicious muhurat (lagna)", "Wedding ceremony", "", "", null]]], ["Tue · 26", "Tuesday, January 26, 2027", "", [["7:00 PM", "Griha Pravesh", "Welcome of the bride and groom home.", "", "19:00"]]]]},
- hi:{names:"राहुल ♥ प्रियंका",phereTitle:"सात फेरे",blessing:"श्री गणेश, शिव-पार्वती और विष्णु-लक्ष्मी के आशीर्वाद से",phera:"फेरा",temple:"त्रियुगीनारायण मंदिर, गढ़वाल हिमालय",hostTitle:"स्नेह एवं आशीर्वाद सहित",hostLine:"आपकी उपस्थिति से हमारी खुशियाँ पूर्ण होंगी।",hostLbl:"प्रेषक :",hostNames:"श्रीमती नंदा देवी एवं श्री शैलेन्द्र दत्त रतूड़ी\nएवं गौरव रतूड़ी",dhol:"ढोल",damau:"दमाऊ",mashak:"मशकबाजा",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",inviteA:"परम स्नेही स्वजन,\nपरमपिता परमेश्वर की असीम अनुकम्पा व पित्रों के शुभ आशीर्वाद से",inviteB:"श्रीमती चंखी देवी\n(धर्मपत्नी स्व० श्री सुन्दर लाल रतूड़ी)",inviteC:"अपने सुपौत्र",groomPar:"(सुपुत्र श्रीमती नन्दा देवी एवं श्री शैलेन्द्र दत्त रतूड़ी)",wedsWord:"संग",bridePar:"(श्रीमती उर्मिला देवी एवं श्री खिलानन्द थपलियाल)",inviteD:"के शुभविवाहोत्सव\nकी मांगलिक बेला पर आपको कार्यक्रमानुसार सादर आमन्त्रित करते हैं।",inviteE:"कृपया पधार कर दाम्पत्य जीवन के पथ पर अग्रसर नव-युगल को\nअपने अलौकिक आशीर्वाद से अभिसिंचित कर हमें अनुग्रहित करें",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",saveDate:"शुभ तिथि",
-  dateText:"सोमवार, 25 जनवरी 2027",venue:"स्थान का नाम, शहर",countTitle:"शुभ घड़ी में शेष",
-  baraatTitle:"बारात प्रस्थान मार्ग",baraatBtn:"गूगल मैप पर मार्ग देखें",eventsTitle:"मांगलिक कार्यक्रम",
-  venueTitle:"कार्यक्रम स्थल",mapBtn:"गूगल मैप पर देखें",rsvpTitle:"क्या आप आएँगे?",jai1:"॥ जय श्रीराम ॥",jai2:"॥ जय बजरंगबली ॥",venueHdr:"होटल चन्द्रा पैलेस, ऋषिकेश",venueAll:"समस्त वैवाहिक कार्यक्रम होटल चन्द्रा पैलेस में सम्पन्न होंगे।",venueName:"होटल चन्द्रा पैलेस\nअखिलेश्वर मन्दिर मुख्य मार्ग, भट्टोवाला, ऋषिकेश, उत्तराखण्ड",venueNote:"बारात चन्द्रा पैलेस से निकलकर गली नं. 11, अखिलश्वर मन्दिर मार्ग, भट्टोवालों को प्रस्थान करेगी।",
+ hi:{names:"राहुल ♥ प्रियंका",phereTitle:"सात फेरे",blessing:"श्री गणेश, शिव-पार्वती और विष्णु-लक्ष्मी के आशीर्वाद से",phera:"फेरा",temple:"त्रियुगीनारायण मंदिर, गढ़वाल हिमालय",hostTitle:"स्नेह एवं आशीर्वाद सहित",hostLine:"आपकी उपस्थिति से हमारी खुशियाँ पूर्ण होंगी।",hostLbl:"प्रेषक :",hostNames:"श्रीमती नंदा देवी\nश्री शैलेन्द्र दत्त रतूड़ी\nगौरव रतूड़ी",dhol:"ढोल",damau:"दमाऊ",mashak:"मशकबाजा",groom:"राहुल",bride:"प्रियंका",day:"सोमवार",month:"जनवरी 2027",weds:"राहुल संग प्रियंका",inviteA:"परम स्नेही स्वजन,\nपरमपिता परमेश्वर की असीम अनुकम्पा व पित्रों के शुभ आशीर्वाद से",inviteB:"श्रीमती चंखी देवी\n(धर्मपत्नी स्व० श्री सुन्दर लाल रतूड़ी)",inviteC:"अपने सुपौत्र",groomPar:"(सुपुत्र श्रीमती नन्दा देवी एवं श्री शैलेन्द्र दत्त रतूड़ी)",wedsWord:"संग",bridePar:"(श्रीमती उर्मिला देवी एवं श्री खिलानन्द थपलियाल)",inviteD:"के शुभविवाहोत्सव\nकी मांगलिक बेला पर आपको कार्यक्रमानुसार सादर आमन्त्रित करते हैं।",inviteE:"कृपया पधार कर दाम्पत्य जीवन के पथ पर अग्रसर नव-युगल को\nअपने अलौकिक आशीर्वाद से अभिसिंचित कर हमें अनुग्रहित करें",open:"खोलने के लिए छुएँ",ganesh:"॥ श्री गणेशाय नमः ॥",saveDate:"शुभ तिथि",
+  dateText:"सोमवार, 25 जनवरी 2027",venue:"स्थान का नाम, शहर",
+  baraatTitle:"बारात प्रस्थान मार्ग",eventsTitle:"मांगलिक कार्यक्रम",
+  venueTitle:"कार्यक्रम स्थल",rsvpTitle:"संपर्क करें",jai1:"॥ जय श्रीराम ॥",jai2:"॥ जय बजरंगबली ॥",venueHdr:"अखिलेश्वर मन्दिर मार्ग, भट्टोवाला, ऋषिकेश, उत्तराखण्ड",venueAll:"समस्त वैवाहिक कार्यक्रम होटल चन्द्रा पैलेस में सम्पन्न होंगे।",venueName:"होटल चन्द्रा पैलेस\nअखिलेश्वर मन्दिर मुख्य मार्ग, भट्टोवाला, ऋषिकेश, उत्तराखण्ड",venueNote:"बारात चन्द्रा पैलेस से निकलकर गली नं. 11, अखिलश्वर मन्दिर मार्ग, भट्टोवालों को प्रस्थान करेगी।",
   rsvpBtn:"व्हाट्सऐप पर बताएँ",rsvpMsg:"हम अवश्य आएँगे!",footer:"दोनों परिवारों की ओर से सप्रेम",
   units:["दिन","घंटे","मिनट","सेकंड"],
   events:[["शनि · 23", "शनिवार, दिनांक 23 जनवरी 2027", "", [["हर-पल", "अतिथि सत्कार", "", "", null], ["मध्याह्न 02.00 बजे", "महिला संगीत", "हमारे निवास स्थान सैनिक कालोनी, फरीदाबाद में होगा।", "", "14:00"]]], ["रवि · 24", "रविवार, दिनांक 24 जनवरी 2027", "", [["सायं 07.00 बजे", "मेहन्दी", "", "", "19:00"]]], ["सोम · 25", "सोमवार, दिनांक 25 जनवरी 2027", "", [["प्रातः 09.00 बजे", "श्री गणेश पूजन एवं हल्दी हाथ", "", "", "09:00"], ["प्रातः 10.00 बजे", "मंगल स्नान", "", "", "10:00"], ["सायं 07.00 बजे", "बारात प्रस्थान", "", "", "19:00"], ["शुभ-लग्नानुसार", "विवाह संस्कार", "", "", null]]], ["मंगल · 26", "मंगलवार, दिनांक 26 जनवरी 2027", "", [["रात्रि 07.00 बजे", "वर-वधू गृह प्रवेश", "", "", "19:00"]]]]}
@@ -526,10 +516,7 @@ function render(){
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
   $("#lang").textContent=lang==="en"?"हिंदी":"English";
   showDays();
-  $("#baraatMap").href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(MAP_QUERY)+"&destination="+encodeURIComponent(BARAAT_TO)+"&travelmode=driving";
-  $("#map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAP_QUERY);
   $("#rsvp").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.rsvpMsg)}`;
-  tick();
   label();
 }
 let openDay=-1;   // which date is expanded (-1 = none)
@@ -540,22 +527,12 @@ function showDays(){
   if(openDay>=0){
     const [,date,img,items]=days[openDay];
     body=`<p>${date}</p><img class="dayimg" src="images/${img}" alt="" onerror="this.remove()"><ol>`+
-      items.map(([time,title,info,pic,clock])=>`<li><time>${time}</time><h3>${title}</h3>${info?`<p>${info}</p>`:""}${pic?`<div class="dance"><img src="images/${pic}" alt="${title}"><span>🎵</span><span>🌸</span><span>🎶</span></div>`:""}${clock?`<a target="_blank" href="${calendar(23+openDay,clock,title)}">+ ${lang==="en"?"Add to calendar":"कैलेंडर में जोड़ें"}</a>`:""}</li>`).join("")+"</ol>";
+      items.map(([time,title,info,pic,clock])=>`<li><time>${time}</time><h3>${title}</h3>${info?`<p>${info}</p>`:""}${pic?`<div class="dance"><img src="images/${pic}" alt="${title}"><span>🎵</span><span>🌸</span><span>🎶</span></div>`:""}</li>`).join("")+"</ol>";
   }
   $("#events").innerHTML=`<div class="tabs">${tabs}</div>${body}`;
   document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{
     const i=+btn.dataset.day;openDay=openDay===i?-1:i;showDays();
   });
-}
-function calendar(day,time,title){
-  const start=new Date(`2027-01-${day}T${time}:00+05:30`);
-  const f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(start)}/${f(new Date(+start+7200000))}`;
-}
-function tick(){
-  let s=Math.max(0,(new Date(WEDDING_DATE)-Date.now())/1000|0);
-  const v=[s/86400,s%86400/3600,s%3600/60,s%60].map(Math.floor);
-  $("#count").innerHTML=v.map((n,i)=>`<div><b>${n}</b>${TEXT[lang].units[i]}</div>`).join("");
 }
 function shower(){
   for(let i=0;i<60;i++){
@@ -603,7 +580,7 @@ $("#vol").oninput=e=>{song.volume=e.target.value/100;song.muted=false;play()};
   img.onerror=()=>{i++;i<exts.length?img.src=`images/couple.${exts[i]}`:img.remove()};
   img.src=`images/couple.${exts[0]}`;
 })();
-render();setInterval(tick,1000);
+render();
 // saat phere: painted mandap, pandit ji, families and the couple's seven rounds
 (()=>{
 const svg=$("#stage"),CX=240,CY=336,RX=106,RY=33,WALK=8.6,REST=2,CYC=WALK+REST,SEVEN=7*CYC,D=[];
